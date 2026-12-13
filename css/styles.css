@@ -1,5 +1,223 @@
-/* Estilos principales del Memotest */
+:root {
+    --asphalt: #15151e;
+    --asphalt-light: #1f1f2b;
+    --border: #38384f;
+    --red: #b10701;
+    --red-dark: #640401;
+    --white: #ffffff;
+    --gray: #a5a5b8;
+    --error: #ff5a52;
+}
+
+* {
+    box-sizing: border-box;
+}
 
 body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     font-family: Arial, Helvetica, sans-serif;
+    color: var(--white);
+    background-color: var(--asphalt);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--asphalt-light);
+    border-bottom: 4px solid var(--red);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-style: italic;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    color: var(--red);
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem 1rem;
+}
+
+footer {
+    padding: 1rem;
+    text-align: center;
+    color: var(--gray);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+}
+
+.hidden {
+    display: none;
+}
+
+.panel {
+    width: 100%;
+    max-width: 520px;
+    padding: 2rem;
+    background-color: var(--asphalt-light);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--red);
+    border-radius: 8px;
+}
+
+.panel__title {
+    margin: 0 0 0.5rem;
+    font-size: 1.4rem;
+    font-style: italic;
+    text-transform: uppercase;
+}
+
+.panel__text {
+    margin: 0 0 1.5rem;
+    color: var(--gray);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.form__label {
+    padding: 0;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.form__input {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    color: var(--white);
+    background-color: var(--asphalt);
+    border: 2px solid var(--border);
+    border-radius: 4px;
+}
+
+.form__input:focus {
+    outline: none;
+    border-color: var(--white);
+}
+
+.form__input.is-invalid {
+    border-color: var(--error);
+}
+
+.form__error {
+    min-height: 1.2em;
+    margin: 0;
+    color: var(--error);
+    font-size: 0.85rem;
+}
+
+.levels {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.level {
+    flex: 1;
+    cursor: pointer;
+}
+
+.level input {
+    position: absolute;
+    opacity: 0;
+}
+
+.level__box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.9rem 0.5rem;
+    background-color: var(--asphalt);
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.level:hover .level__box {
+    border-color: var(--gray);
+}
+
+.level input:checked + .level__box {
+    border-color: var(--red);
+    background-color: rgba(225, 6, 0, 0.15);
+}
+
+.level input:focus-visible + .level__box {
+    outline: 2px solid var(--white);
+    outline-offset: 2px;
+}
+
+.is-invalid .level__box {
+    border-color: var(--error);
+}
+
+.level__name {
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.level__detail {
+    color: var(--gray);
+    font-size: 0.8rem;
+}
+
+.button {
+    padding: 0.9rem;
+    font-size: 1rem;
+    font-weight: bold;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--white);
+    background-color: var(--red);
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.button:hover {
+    background-color: var(--red-dark);
+}
+
+@media (max-width: 480px) {
+    .levels {
+        flex-direction: column;
+    }
 }

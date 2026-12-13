@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Memotest de pilotos de Formula 1 2026">
-    <title>Memotest | Formula 1 2026</title>
+    <meta name="description" content="Memotest de pilotos de Fórmula 1 2026">
+    <title>Memotest | Fórmula 1 2026</title>
 
     <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -17,7 +17,51 @@
     </header>
 
     <main id="app">
-        <!-- Aquí se renderizará el juego -->
+        <section id="start-screen" class="panel">
+            <h2 class="panel__title">Preparate para largar</h2>
+            <p class="panel__text">Ingresá tu nombre y elegí el nivel para empezar.</p>
+
+            <form id="start-form" class="form" novalidate>
+                <div class="form__group">
+                    <label for="player-name" class="form__label">Nombre del piloto</label>
+                    <input type="text" id="player-name" name="playerName" class="form__input" maxlength="20" autocomplete="off" placeholder="Ej: Franco">
+                    <p id="player-name-error" class="form__error" aria-live="polite"></p>
+                </div>
+
+                <div id="level-group" class="form__group">
+                    <legend class="form__label">Nivel</legend>
+                    <div class="levels">
+                        <label class="level">
+                            <input type="radio" name="level" value="easy">
+                            <span class="level__box">
+                                <span class="level__name">Fácil</span>
+                                <span class="level__detail">4x4 · 8 pares</span>
+                            </span>
+                        </label>
+                        <label class="level">
+                            <input type="radio" name="level" value="medium">
+                            <span class="level__box">
+                                <span class="level__name">Medio</span>
+                                <span class="level__detail">4x5 · 10 pares</span>
+                            </span>
+                        </label>
+                        <label class="level">
+                            <input type="radio" name="level" value="hard">
+                            <span class="level__box">
+                                <span class="level__name">Difícil</span>
+                                <span class="level__detail">6x6 · 18 pares</span>
+                            </span>
+                        </label>
+                    </div>
+                    <p id="level-error" class="form__error" aria-live="polite"></p>
+                </div>
+
+                <button type="submit" class="button">Largar</button>
+            </form>
+        </section>
+
+        <section id="game-screen" class="panel hidden">
+        </section>
     </main>
 
     <footer>
