@@ -43,6 +43,11 @@ header h1 {
     letter-spacing: 2px;
 }
 
+nav {
+    display: flex;
+    gap: 1.5rem;
+}
+
 nav a {
     color: var(--white);
     text-decoration: none;
@@ -292,6 +297,17 @@ footer {
 .game-card .matched .inner {
     border: 2px solid var(--yellow);
     box-shadow: 0 0 10px var(--green);
+}
+
+.form textarea {
+    min-height: 120px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.contact .success {
+    margin: 0;
+    color: var(--white);
 }
 
 .modal {

@@ -46,10 +46,6 @@
         Game.start(currentLevel, showResult);
     }
 
-    function escapeHtml(text) {
-        return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
     function initStartForm() {
         var form = document.getElementById('start-form');
         var nameInput = document.getElementById('player-name');

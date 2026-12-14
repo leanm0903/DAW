@@ -37,9 +37,25 @@ var Validations = (function () {
         return '';
     }
 
+    function validateEmail(email) {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trim(email))) {
+            return 'Ingresá un mail válido.';
+        }
+        return '';
+    }
+
+    function validateMessage(message) {
+        if (trim(message).length <= 5) {
+            return 'El mensaje debe tener más de 5 caracteres.';
+        }
+        return '';
+    }
+
     return {
         trim: trim,
         validateName: validateName,
-        validateLevel: validateLevel
+        validateLevel: validateLevel,
+        validateEmail: validateEmail,
+        validateMessage: validateMessage
     };
 })();

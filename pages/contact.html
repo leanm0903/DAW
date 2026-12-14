@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contacto del Memotest de Fórmula 1 2026">
+    <title>Contacto | Memotest Fórmula 1 2026</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Memotest</h1>
+        <nav>
+            <a href="../index.html">Jugar</a>
+            <a href="contact.html">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="panel contact">
+            <h2 class="title">Contacto</h2>
+            <p class="text">¿Tenés alguna consulta? Escribinos.</p>
+
+            <form id="contact-form" class="form" novalidate>
+                <div class="group">
+                    <label for="contact-name" class="label">Nombre</label>
+                    <input type="text" id="contact-name" class="input">
+                    <p id="contact-name-error" class="error"></p>
+                </div>
+
+                <div class="group">
+                    <label for="contact-email" class="label">Mail</label>
+                    <input type="email" id="contact-email" class="input">
+                    <p id="contact-email-error" class="error"></p>
+                </div>
+
+                <div class="group">
+                    <label for="contact-message" class="label">Mensaje</label>
+                    <textarea id="contact-message" class="input"></textarea>
+                    <p id="contact-message-error" class="error"></p>
+                </div>
+
+                <button type="submit" class="button">Enviar</button>
+                <p id="contact-success" class="success"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Examen Final DAW 2026</p>
+    </footer>
+
+    <script src="../js/validations.js"></script>
+    <script src="../js/contact.js"></script>
+</body>
+</html>
