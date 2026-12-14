@@ -9,6 +9,7 @@ var Game = (function () {
     var attemptsCorrectElement = document.getElementById('attempts-correct');
     var seconds = 0;
     var onFinish = null;
+    var isLocked = false;
     var DRIVERS = [
         'colapinto', 'gasly', 'verstappen', 'hadjar', 'hamilton', 'leclerc',
         'norris', 'piastri', 'alonso', 'stroll', 'russell', 'antonelli',
@@ -69,6 +70,7 @@ var Game = (function () {
     function resetCounters() {
         attempts = 0;
         attemptsCorrect = 0;
+        isLocked = false;
         attemptsElement.textContent = 'Intentos: ' + attempts;
         attemptsCorrectElement.textContent = 'Aciertos: ' + attemptsCorrect;
     }
@@ -159,11 +161,11 @@ var Game = (function () {
 
        function handleCardClick(card) {
 
-        if ( card.classList.contains('matched')  )
+        if (isLocked || card.classList.contains('matched') || card.classList.contains('flipped'))
             return;
 
         startTimer();
-        card.classList.toggle('flipped');
+        card.classList.add('flipped');
        
         var flippedCards = document.querySelectorAll(".game-card.flipped:not(.matched)");;
  
@@ -196,10 +198,12 @@ var Game = (function () {
                 }
             } else {
                 // Las cartas no coinciden, se voltean nuevamente después de un tiempo
+                isLocked = true;
                 setTimeout(function () {
                     card1.classList.remove('flipped');
                     card2.classList.remove('flipped');
-                }, 500);
+                    isLocked = false;
+                }, 700);
             }
         }
 }
