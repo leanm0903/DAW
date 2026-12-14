@@ -46,6 +46,13 @@
         Game.start(currentLevel, showResult);
     }
 
+    function changePlayer() {
+        Game.stopTimer();
+        document.getElementById('modal').classList.add('hidden');
+        document.getElementById('game-screen').classList.add('hidden');
+        document.getElementById('start-screen').classList.remove('hidden');
+    }
+
     function initStartForm() {
         var form = document.getElementById('start-form');
         var nameInput = document.getElementById('player-name');
@@ -101,6 +108,8 @@
 
     document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('play-again-button').addEventListener('click', playAgain);
+        document.getElementById('restart-button').addEventListener('click', playAgain);
+        document.getElementById('change-player-button').addEventListener('click', changePlayer);
         initStartForm();
     });
 })();

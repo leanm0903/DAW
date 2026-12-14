@@ -1,7 +1,7 @@
 (function () {
     'use strict';
 
-    var CONTACT_EMAIL = 'contacto@memotest.com';
+    var CONTACT_EMAIL = 'micontac@memotest.com';
 
     function showError(input, errorElement, message) {
         errorElement.textContent = message;
