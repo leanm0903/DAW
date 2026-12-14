@@ -73,9 +73,14 @@
             startScreen.classList.add('hidden');
             gameScreen.classList.remove('hidden');
 
-            gameScreen.innerHTML = '<p class="panel__text">¡Luces fuera, ' +
-                escapeHtml(playerName) + '! Nivel: ' + LEVEL_LABELS[level] + '.</p>';
+            initGame();
         });
+    }
+
+    function initGame() {
+        var gameScreen = document.getElementById('game-screen');
+        gameScreen.classList.remove('hidden');
+        Game.start();
     }
 
     document.addEventListener('DOMContentLoaded', initStartForm);

@@ -2,6 +2,7 @@
     --asphalt: #15151e;
     --asphalt-light: #1f1f2b;
     --border: #38384f;
+    --yellow: #c7ca03;
     --red: #b10701;
     --red-dark: #640401;
     --white: #ffffff;
@@ -74,8 +75,8 @@ footer {
 
 .panel {
     width: 100%;
-    max-width: 520px;
-    padding: 2rem;
+    max-width: 90%;
+    padding: 1rem;
     background-color: var(--asphalt-light);
     border: 1px solid var(--border);
     border-top: 4px solid var(--red);
@@ -216,8 +217,28 @@ footer {
     background-color: var(--red-dark);
 }
 
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1rem;
+}
+
+.game-card img{
+    max-width: 80%;
+}
+
 @media (max-width: 480px) {
     .levels {
         flex-direction: column;
     }
+    .game-board {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .game-card {
+        max-width: 100px;
+    }
+    .game-card img{
+        max-width: 100%;
+    }
+ 
 }
