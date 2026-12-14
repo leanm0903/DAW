@@ -18,42 +18,42 @@
 
     <main id="app">
         <section id="start-screen" class="panel">
-            <h2 class="panel__title">Preparate para largar</h2>
-            <p class="panel__text">Ingresá tu nombre y elegí el nivel para empezar.</p>
+            <h2 class="title">Preparate para largar</h2>
+            <p class="text">Ingresá tu nombre y elegí el nivel para empezar.</p>
 
             <form id="start-form" class="form" novalidate>
-                <div class="form__group">
-                    <label for="player-name" class="form__label">Nombre del piloto</label>
-                    <input type="text" id="player-name" name="playerName" class="form__input" maxlength="20" autocomplete="off" placeholder="Ej: Franco">
-                    <p id="player-name-error" class="form__error" aria-live="polite"></p>
+                <div class="group">
+                    <label for="player-name" class="label">Nombre del piloto</label>
+                    <input type="text" id="player-name" name="playerName" class="input" maxlength="20" autocomplete="off" placeholder="Ej: Franco">
+                    <p id="player-name-error" class="error" aria-live="polite"></p>
                 </div>
 
-                <div id="level-group" class="form__group">
-                    <legend class="form__label">Nivel</legend>
+                <div id="level-group" class="group">
+                    <legend class="label">Nivel</legend>
                     <div class="levels">
                         <label class="level">
                             <input type="radio" name="level" value="easy">
-                            <span class="level__box">
-                                <span class="level__name">Fácil</span>
-                                <span class="level__detail">4x4 · 8 pares</span>
+                            <span class="box">
+                                <span class="name">Fácil</span>
+                                <span class="detail">4x4 · 8 pares</span>
                             </span>
                         </label>
                         <label class="level">
                             <input type="radio" name="level" value="medium">
-                            <span class="level__box">
-                                <span class="level__name">Medio</span>
-                                <span class="level__detail">4x5 · 10 pares</span>
+                            <span class="box">
+                                <span class="name">Medio</span>
+                                <span class="detail">4x5 · 10 pares</span>
                             </span>
                         </label>
                         <label class="level">
                             <input type="radio" name="level" value="hard">
-                            <span class="level__box">
-                                <span class="level__name">Difícil</span>
-                                <span class="level__detail">6x6 · 18 pares</span>
+                            <span class="box">
+                                <span class="name">Difícil</span>
+                                <span class="detail">6x6 · 18 pares</span>
                             </span>
                         </label>
                     </div>
-                    <p id="level-error" class="form__error" aria-live="polite"></p>
+                    <p id="level-error" class="error" aria-live="polite"></p>
                 </div>
 
                 <button type="submit" class="button">Largar</button>
@@ -61,19 +61,32 @@
         </section>
 
         <section id="game-screen" class="panel hidden">
-            <p class="panel__text">Encontrá todos los pares de pilotos.</p>
+            <p class="text">Encontrá todos los pares de pilotos.</p>
 
             <div id="game-board" class="game-board"></div>
 
             <div class="game-info">
-                 <p>Tiempo</p><p id="timer" class="game-info__item"></p>
-                <p id="attempts" class="game-info__item">Intentos: 0</p>
-                <p id="attempts-correct" class="game-info__item">Aciertos: 0</p>
+                 <p>Tiempo</p><p id="timer" class="item"></p>
+                <p id="attempts" class="item">Intentos: 0</p>
+                <p id="attempts-correct" class="item">Aciertos: 0</p>
             </div>
 
             <button id="restart-button" class="button">Reiniciar</button>
         </section>
     </main>
+
+    <div id="modal" class="modal hidden">
+        <div class="box">
+            <h2 class="title">¡Ganaste!</h2>
+            <p>Piloto: <span id="result-player"></span></p>
+            <p>Nivel: <span id="result-level"></span></p>
+            <p>Intentos: <span id="result-attempts"></span></p>
+            <p>Errores: <span id="result-errors"></span></p>
+            <p>Tiempo: <span id="result-time"></span></p>
+            <p>Puntaje: <span id="result-score"></span></p>
+            <button type="button" id="play-again-button" class="button">Jugar de nuevo</button>
+        </div>
+    </div>
 
     <footer>
         <p>Examen Final DAW 2026</p>

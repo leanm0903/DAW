@@ -28,6 +28,24 @@
         }
     }
 
+    var currentPlayer = '';
+    var currentLevel = '';
+
+    function showResult(result) {
+        document.getElementById('result-player').textContent = currentPlayer;
+        document.getElementById('result-level').textContent = LEVEL_LABELS[currentLevel];
+        document.getElementById('result-attempts').textContent = result.attempts;
+        document.getElementById('result-errors').textContent = result.errors;
+        document.getElementById('result-time').textContent = Game.formatTime(result.seconds);
+        document.getElementById('result-score').textContent = '-';
+        document.getElementById('modal').classList.remove('hidden');
+    }
+
+    function playAgain() {
+        document.getElementById('modal').classList.add('hidden');
+        Game.start(currentLevel, showResult);
+    }
+
     function escapeHtml(text) {
         return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
@@ -73,6 +91,8 @@
             startScreen.classList.add('hidden');
             gameScreen.classList.remove('hidden');
 
+            currentPlayer = playerName;
+            currentLevel = level;
             initGame(level);
         });
     }
@@ -80,8 +100,11 @@
     function initGame(level) {
         var gameScreen = document.getElementById('game-screen');
         gameScreen.classList.remove('hidden');
-        Game.start(level);
+        Game.start(level, showResult);
     }
 
-    document.addEventListener('DOMContentLoaded', initStartForm);
+    document.addEventListener('DOMContentLoaded', function () {
+        document.getElementById('play-again-button').addEventListener('click', playAgain);
+        initStartForm();
+    });
 })();

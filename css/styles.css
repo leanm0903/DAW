@@ -84,14 +84,14 @@ footer {
     border-radius: 8px;
 }
 
-.panel__title {
+.panel .title {
     margin: 0 0 0.5rem;
     font-size: 1.4rem;
     font-style: italic;
     text-transform: uppercase;
 }
 
-.panel__text {
+.panel .text {
     margin: 0 0 1.5rem;
     color: var(--gray);
 }
@@ -102,7 +102,7 @@ footer {
     gap: 1.25rem;
 }
 
-.form__group {
+.form .group {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
@@ -111,7 +111,7 @@ footer {
     border: 0;
 }
 
-.form__label {
+.form .label {
     padding: 0;
     font-weight: bold;
     text-transform: uppercase;
@@ -119,7 +119,7 @@ footer {
     letter-spacing: 1px;
 }
 
-.form__input {
+.form .input {
     padding: 0.75rem 1rem;
     font-size: 1rem;
     color: var(--white);
@@ -128,16 +128,16 @@ footer {
     border-radius: 4px;
 }
 
-.form__input:focus {
+.form .input:focus {
     outline: none;
     border-color: var(--white);
 }
 
-.form__input.is-invalid {
+.form .input.is-invalid {
     border-color: var(--error);
 }
 
-.form__error {
+.form .error {
     min-height: 1.2em;
     margin: 0;
     color: var(--error);
@@ -159,7 +159,7 @@ footer {
     opacity: 0;
 }
 
-.level__box {
+.level .box {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -171,30 +171,30 @@ footer {
     transition: border-color 0.2s, background-color 0.2s;
 }
 
-.level:hover .level__box {
+.level:hover .box {
     border-color: var(--gray);
 }
 
-.level input:checked + .level__box {
+.level input:checked + .box {
     border-color: var(--red);
     background-color: rgba(225, 6, 0, 0.15);
 }
 
-.level input:focus-visible + .level__box {
+.level input:focus-visible + .box {
     outline: 2px solid var(--white);
     outline-offset: 2px;
 }
 
-.is-invalid .level__box {
+.is-invalid .level .box {
     border-color: var(--error);
 }
 
-.level__name {
+.level .name {
     font-weight: bold;
     text-transform: uppercase;
 }
 
-.level__detail {
+.level .detail {
     color: var(--gray);
     font-size: 0.8rem;
 }
@@ -292,6 +292,44 @@ footer {
 .game-card .matched .inner {
     border: 2px solid var(--yellow);
     box-shadow: 0 0 10px var(--green);
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal .box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 90%;
+    max-width: 360px;
+    padding: 2rem;
+    background-color: var(--asphalt-light);
+    border-top: 4px solid var(--red);
+    border-radius: 8px;
+}
+
+.modal .title,
+.modal p {
+    margin: 0;
+}
+
+.modal .title {
+    text-align: center;
+    text-transform: uppercase;
 }
 
 @media (max-width: 480px) {

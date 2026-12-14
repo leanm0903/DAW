@@ -8,6 +8,7 @@ var Game = (function () {
     var attemptsCorrect = 0;
     var attemptsCorrectElement = document.getElementById('attempts-correct');
     var seconds = 0;
+    var onFinish = null;
     var DRIVERS = [
     ['Colapinto', 'Gasly'],
     ['Verstappen', 'Hadjar'],
@@ -77,8 +78,17 @@ var Game = (function () {
         }
     }
 
-    function start(level) {
+    function resetCounters() {
+        attempts = 0;
+        attemptsCorrect = 0;
+        attemptsElement.textContent = 'Intentos: ' + attempts;
+        attemptsCorrectElement.textContent = 'Aciertos: ' + attemptsCorrect;
+    }
+
+    function start(level, finishCallback) {
+        onFinish = finishCallback || null;
         resetTimer();
+        resetCounters();
 
         var driversToUse = shuffle(DRIVERS).slice(0, 6);
 
@@ -180,6 +190,14 @@ var Game = (function () {
 
                 if (document.querySelectorAll('.game-card:not(.matched)').length === 0) {
                     stopTimer();
+                    if (onFinish) {
+                        onFinish({
+                            attempts: attempts,
+                            matches: attemptsCorrect,
+                            errors: attempts - attemptsCorrect,
+                            seconds: seconds
+                        });
+                    }
                 }
             } else {
                 // Las cartas no coinciden, se voltean nuevamente después de un tiempo
