@@ -370,6 +370,51 @@ footer {
     border-radius: 8px;
 }
 
+.modal .box.wide {
+    max-width: 700px;
+}
+
+.modal .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.modal .input {
+    padding: 0.5rem;
+    color: var(--white);
+    background-color: var(--asphalt);
+    border: 2px solid var(--border);
+    border-radius: 4px;
+}
+
+.modal .table {
+    max-height: 50vh;
+    overflow: auto;
+}
+
+.modal table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.modal th,
+.modal td {
+    padding: 0.4rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.modal th {
+    color: var(--gray);
+}
+
+#confirm-modal {
+    z-index: 10;
+}
+
 .modal .title,
 .modal p {
     margin: 0;

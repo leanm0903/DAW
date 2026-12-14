@@ -13,6 +13,7 @@
         <h1>Memotest</h1>
         <nav>
             <a href="index.html">Jugar</a>
+            <a href="#" id="ranking-link">Ranking</a>
             <a href="pages/contact.html">Contacto</a>
         </nav>
     </header>
@@ -91,6 +92,52 @@
             <p>Tiempo: <span id="result-time"></span></p>
             <p>Puntaje: <span id="result-score"></span></p>
             <button type="button" id="play-again-button" class="button">Jugar de nuevo</button>
+        </div>
+    </div>
+
+    <div id="ranking-modal" class="modal hidden">
+        <div class="box wide">
+            <h2 class="title">Ranking</h2>
+            <label for="ranking-sort">Ordenar por</label>
+            <select id="ranking-sort" class="input">
+                <option value="score">Puntaje</option>
+                <option value="date">Fecha</option>
+                <option value="duration">Duración</option>
+                <option value="level">Nivel</option>
+            </select>
+            <div class="table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Piloto</th>
+                            <th>Puntaje</th>
+                            <th>Nivel</th>
+                            <th>Intentos</th>
+                            <th>Errores</th>
+                            <th>Tiempo</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ranking-body"></tbody>
+                </table>
+            </div>
+            <p id="ranking-empty">Todavía no hay partidas guardadas.</p>
+            <div class="actions">
+                <button type="button" id="ranking-clear-button" class="button">Borrar historial</button>
+                <button type="button" id="ranking-close-button" class="button">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirm-modal" class="modal hidden">
+        <div class="box">
+            <h2 class="title">¿Borrar el ranking?</h2>
+            <p>Se van a eliminar todas las partidas guardadas.</p>
+            <div class="actions">
+                <button type="button" id="confirm-yes-button" class="button">Sí, borrar</button>
+                <button type="button" id="confirm-no-button" class="button">Cancelar</button>
+            </div>
         </div>
     </div>
 
