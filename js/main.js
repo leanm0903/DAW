@@ -37,7 +37,7 @@
         document.getElementById('result-attempts').textContent = result.attempts;
         document.getElementById('result-errors').textContent = result.errors;
         document.getElementById('result-time').textContent = Game.formatTime(result.seconds);
-        document.getElementById('result-score').textContent = '-';
+        document.getElementById('result-score').textContent = result.score;
         document.getElementById('modal').classList.remove('hidden');
     }
 

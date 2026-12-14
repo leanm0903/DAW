@@ -10,6 +10,10 @@ var Game = (function () {
     var seconds = 0;
     var onFinish = null;
     var isLocked = false;
+    var errors = 0;
+    var score = 0;
+    var errorPenalty = 2;
+    var POINTS_PER_MATCH = 10;
     var DRIVERS = [
         'colapinto', 'gasly', 'verstappen', 'hadjar', 'hamilton', 'leclerc',
         'norris', 'piastri', 'alonso', 'stroll', 'russell', 'antonelli',
@@ -72,12 +76,21 @@ var Game = (function () {
         attempts = 0;
         attemptsCorrect = 0;
         isLocked = false;
+        errors = 0;
+        score = 0;
         attemptsElement.textContent = 'Intentos: ' + attempts;
         attemptsCorrectElement.textContent = 'Aciertos: ' + attemptsCorrect;
+        renderScore();
+    }
+
+    function renderScore() {
+        document.getElementById('errors').textContent = 'Errores: ' + errors;
+        document.getElementById('score').textContent = 'Puntaje: ' + score;
     }
 
     function start(level, finishCallback) {
         onFinish = finishCallback || null;
+        errorPenalty = { easy: 2, medium: 4, hard: 6 }[level];
         resetTimer();
         resetCounters();
 
@@ -185,6 +198,8 @@ var Game = (function () {
                 card2.classList.add('matched');
                 attemptsCorrect++;
                 attemptsCorrectElement.textContent = 'Aciertos: ' + attemptsCorrect;
+                score = score + POINTS_PER_MATCH;
+                renderScore();
 
                 if (document.querySelectorAll('.game-card:not(.matched)').length === 0) {
                     stopTimer();
@@ -192,13 +207,17 @@ var Game = (function () {
                         onFinish({
                             attempts: attempts,
                             matches: attemptsCorrect,
-                            errors: attempts - attemptsCorrect,
+                            errors: errors,
+                            score: score,
                             seconds: seconds
                         });
                     }
                 }
             } else {
                 // Las cartas no coinciden, se voltean nuevamente después de un tiempo
+                errors++;
+                score = Math.max(0, score - errorPenalty);
+                renderScore();
                 isLocked = true;
                 setTimeout(function () {
                     card1.classList.remove('flipped');
