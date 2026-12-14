@@ -3,6 +3,7 @@
     --asphalt-light: #1f1f2b;
     --border: #38384f;
     --yellow: #c7ca03;
+    --green: #03c73a;
     --red: #b10701;
     --red-dark: #640401;
     --white: #ffffff;
@@ -282,6 +283,15 @@ footer {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.game-card input {
+    display: none;
+}
+
+.game-card .matched .inner {
+    border: 2px solid var(--yellow);
+    box-shadow: 0 0 10px var(--green);
 }
 
 @media (max-width: 480px) {
