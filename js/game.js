@@ -10,27 +10,19 @@ var Game = (function () {
     var seconds = 0;
     var onFinish = null;
     var DRIVERS = [
-    ['Colapinto', 'Gasly'],
-    ['Verstappen', 'Hadjar'],
-    ['Hamilton', 'Leclerc'],
-    ['Norris', 'Piastri'],
-    ['Alonso', 'Stroll'],
-    ['Russell', 'Antonelli'],
-    ['Sainz', 'Albon'],
-    ['Lawson', 'Lindblad'],
-    ['Bearman', 'Camara'],
-    ['Hulkenberg', 'Bortoleto'],
-    ['Perez', 'Bottas']
-];
+        'colapinto', 'gasly', 'verstappen', 'hadjar', 'hamilton', 'leclerc',
+        'norris', 'piastri', 'alonso', 'stroll', 'russell', 'antonelli',
+        'sainz', 'albon', 'lawson', 'lindblad', 'bearman', 'camara',
+        'hulkenberg', 'bortoleto', 'perez', 'bottas'
+    ];
 
 
-    function createCard(driver, index) {
+    function createCard(driver) {
         var card = document.createElement('div');
         var inner = document.createElement('div');
         var front = document.createElement('div');
         var back = document.createElement('div');
         var image = document.createElement('img');
-        var input = document.createElement('input');
 
         card.className = 'game-card';
         card.setAttribute('data-driver', driver);
@@ -38,9 +30,6 @@ var Game = (function () {
         inner.className = 'inner';
         front.className = 'front';
         back.className = 'back';
-        input.type = 'text';
-        input.className = 'driverInput';
-        input.value = index;
         image.className = 'image';
         image.src = IMAGES_PATH + driver + '.png';
         image.alt = 'Piloto ' + driver;
@@ -49,7 +38,6 @@ var Game = (function () {
         inner.appendChild(front);
         inner.appendChild(back);
         card.appendChild(inner);
-        card.appendChild(input);
 
         card.addEventListener("click", function() {
             handleCardClick(card);
@@ -67,8 +55,8 @@ var Game = (function () {
 
         board.innerHTML = '';
         for (i = 0; i < drivers.length; i++) {
-            cards.push(createCard(drivers[i][0], i));
-            cards.push(createCard(drivers[i][1], i));
+            cards.push(createCard(drivers[i]));
+            cards.push(createCard(drivers[i]));
         }
 
         cards = shuffle(cards);
@@ -90,14 +78,21 @@ var Game = (function () {
         resetTimer();
         resetCounters();
 
-        var driversToUse = shuffle(DRIVERS).slice(0, 6);
+        var driversToUse = shuffle(DRIVERS).slice(0, 18);
 
         if(level  === 'easy') {
-            driversToUse = driversToUse.slice(0, 4);
+            driversToUse = driversToUse.slice(0, 8);
         } else if(level === 'medium') {
-            driversToUse = driversToUse.slice(0,5);
+            driversToUse = driversToUse.slice(0,10);
         } else {
-            driversToUse = driversToUse.slice(0, 9);
+            driversToUse = driversToUse.slice(0, 18);
+        }
+
+        var neededPairs = { easy: 8, medium: 10, hard: 18 }[level];
+
+        if (driversToUse.length < neededPairs) {
+            document.getElementById('game-board').textContent = 'No hay pilotos suficientes para este nivel.';
+            return;
         }
 
         renderBoard(driversToUse);
@@ -181,7 +176,7 @@ var Game = (function () {
             attempts++;
             attemptsElement.textContent = 'Intentos: ' + attempts;
             
-            if (card1.getElementsByClassName("driverInput")[0].value === card2.getElementsByClassName("driverInput")[0].value) {
+            if (card1.getAttribute('data-driver') === card2.getAttribute('data-driver')) {
                 // Las cartas coinciden, se quedan volteadas
                 card1.classList.add('matched');
                 card2.classList.add('matched');

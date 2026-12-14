@@ -290,11 +290,7 @@ footer {
     object-fit: cover;
 }
 
-.game-card input {
-    display: none;
-}
-
-.game-card .matched .inner {
+.game-card.matched .inner {
     border: 2px solid var(--yellow);
     box-shadow: 0 0 10px var(--green);
 }
