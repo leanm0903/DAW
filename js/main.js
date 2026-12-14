@@ -73,14 +73,14 @@
             startScreen.classList.add('hidden');
             gameScreen.classList.remove('hidden');
 
-            initGame();
+            initGame(level);
         });
     }
 
-    function initGame() {
+    function initGame(level) {
         var gameScreen = document.getElementById('game-screen');
         gameScreen.classList.remove('hidden');
-        Game.start();
+        Game.start(level);
     }
 
     document.addEventListener('DOMContentLoaded', initStartForm);

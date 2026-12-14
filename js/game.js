@@ -1,8 +1,23 @@
+
+
 var Game = (function () {
     'use strict';
 
     var IMAGES_PATH = 'assets/images/';
-    var TEST_DRIVERS = ['colapinto', 'verstappen', 'hamilton', 'leclerc', 'norris', 'alonso'];
+    var DRIVERS = [
+    ['Colapinto', 'Gasly'],
+    ['Verstappen', 'Hadjar'],
+    ['Hamilton', 'Leclerc'],
+    ['Norris', 'Piastri'],
+    ['Alonso', 'Stroll'],
+    ['Russell', 'Antonelli'],
+    ['Sainz', 'Albon'],
+    ['Lawson', 'Lindblad'],
+    ['Bearman', 'Camara'],
+    ['Hulkenberg', 'Bortoleto'],
+    ['Perez', 'Bottas']
+];
+
 
     function createCard(driver) {
         var card = document.createElement('div');
@@ -37,15 +52,48 @@ var Game = (function () {
     function renderBoard(drivers) {
         var board = document.getElementById('game-board');
         var i;
+        var cards = [];
 
         board.innerHTML = '';
         for (i = 0; i < drivers.length; i++) {
-            board.appendChild(createCard(drivers[i]));
+            cards.push(createCard(drivers[i][0]));
+            cards.push(createCard(drivers[i][1]));
+        }
+
+        cards = shuffle(cards);
+
+        for (i = 0; i < cards.length; i++) {
+            board.appendChild(cards[i]);
         }
     }
 
-    function start() {
-        renderBoard(TEST_DRIVERS);
+    function start(level) {
+       
+        var driversToUse = shuffle(DRIVERS).slice(0, 6);
+
+        if(level  === 'easy') {
+            driversToUse = driversToUse.slice(0, 8);
+        } else if(level === 'medium') {
+            driversToUse = driversToUse.slice(0, 10);
+        } else {
+            driversToUse = driversToUse.slice(0, 18);
+        }
+
+        renderBoard(driversToUse);
+    }
+
+
+    function shuffle(array) {
+        var copy = array.slice();
+        var i, j, temp;
+
+        for (i = copy.length - 1; i > 0; i--) {
+            j = Math.floor(Math.random() * (i + 1));
+            temp = copy[i];
+            copy[i] = copy[j];
+            copy[j] = temp;
+        }
+        return copy;
     }
 
     return {
