@@ -223,16 +223,46 @@ footer {
     background-color: var(--red-dark);
 }
 
+.game-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.game-info p {
+    margin: 0;
+}
+
 .game-board {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto 1rem;
+}
+
+.game-board.cards-16 {
+    max-width: 430px;
+}
+
+.game-board.cards-20 {
+    max-width: 540px;
+}
+
+.game-board.cards-36 {
+    max-width: 500px;
 }
 
 .game-card {
+    width: 100px;
     aspect-ratio: 4 / 5;
     perspective: 1000px;
     cursor: pointer;
+}
+
+.game-board.cards-36 .game-card {
+    width: 75px;
 }
 
 .game-card .inner {
@@ -354,11 +384,20 @@ footer {
     .levels {
         flex-direction: column;
     }
-    .game-board {
-        grid-template-columns: repeat(3, 1fr);
+    main {
+        padding: 1rem 0.5rem;
     }
-    .game-card {
-        max-width: 100px;
+    .panel {
+        max-width: 100%;
+    }
+    .game-board.cards-16,
+    .game-board.cards-20,
+    .game-board.cards-36 {
+        max-width: 310px;
+    }
+    .game-card,
+    .game-board.cards-36 .game-card {
+        width: 70px;
     }
  
 }

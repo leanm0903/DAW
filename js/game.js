@@ -61,6 +61,7 @@ var Game = (function () {
         }
 
         cards = shuffle(cards);
+        board.className = 'game-board cards-' + cards.length;
 
         for (i = 0; i < cards.length; i++) {
             board.appendChild(cards[i]);
