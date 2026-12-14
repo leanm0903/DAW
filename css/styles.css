@@ -223,8 +223,65 @@ footer {
     gap: 1rem;
 }
 
-.game-card img{
-    max-width: 80%;
+.game-card {
+    aspect-ratio: 4 / 5;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.game-card .inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+
+/* Giro */
+.game-card.flipped .inner {
+    transform: rotateY(180deg);
+}
+
+/* Borde al pasar el mouse */
+.game-card:hover .back {
+    border-color: var(--red);
+}
+
+.game-card .front,
+.game-card .back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.game-card .back {
+    background-color: var(--white);
+    background-image: repeating-conic-gradient(var(--asphalt) 0 25%, var(--white) 0 50%);
+    background-size: 20px 20px;
+}
+
+.game-card:hover .game-card .back {
+    border-color: var(--red);
+}
+
+.game-card .front {
+    transform: rotateY(180deg);
+    border-color: var(--red);
+    background-color: var(--asphalt);
+}
+
+.game-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 @media (max-width: 480px) {
@@ -236,9 +293,6 @@ footer {
     }
     .game-card {
         max-width: 100px;
-    }
-    .game-card img{
-        max-width: 100%;
     }
  
 }
